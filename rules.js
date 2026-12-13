@@ -203,7 +203,13 @@ function collapseForSite(u) {
     keepPath(3);
     u.search = '';
   }
-  if (isSlite(host) && parts[0] === 'app' && parts[1] === 'docs') keepPath(3);
+  if (isSlite(host) && parts[0] === 'app') {
+    const docs = parts.indexOf('docs');
+    if (docs !== -1 && parts[docs + 1]) {
+      u.pathname = `/app/docs/${parts[docs + 1]}`;
+      u.search = '';
+    }
+  }
 }
 
 // A hash that looks like an app route (#/settings, #!/a, Gmail's #inbox/AAA) names a different page;
