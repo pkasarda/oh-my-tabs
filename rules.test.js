@@ -140,6 +140,14 @@ test('Slite ignores the doc slug, also on workspace subdomains', () => {
   assert.ok(!sameTab('https://acme.slite.com/app/docs/aB12/x', 'https://acme.slite.com/app/docs/cD34/x'));
 });
 
+test('Slite ignores the comment and the filter a doc was opened from', () => {
+  const doc = 'https://acme.slite.com/app/docs/aB12';
+  assert.ok(sameTab(doc, 'https://acme.slite.com/app/docs/aB12?commentId=25qr'));
+  assert.ok(sameTab(doc, 'https://acme.slite.com/app/filters/sharedWithMe/docs/aB12?commentId=25qr'));
+  assert.ok(sameTab('https://acme.slite.com/app/filters/sharedWithMe/docs/aB12?commentId=25qr', 'https://acme.slite.com/app/filters/sharedWithMe/docs/aB12?commentId=neiQ'));
+  assert.ok(!sameTab(doc, 'https://acme.slite.com/app/filters/sharedWithMe/docs/cD34'));
+});
+
 test('findDuplicates keeps the most recently used tab of each set', () => {
   const tabs = [
     { id: 1, url: 'https://github.com/a/b/pull/3', lastAccessed: 10 },

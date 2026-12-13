@@ -69,7 +69,7 @@ A site rule applies to a URL whose host matches it. It overrides the group name 
 | Confluence | `*.atlassian.net/wiki` | `Confluence · KEY` from `/wiki/spaces/KEY/…` | `/wiki/spaces/KEY/pages/ID/slug` → `/wiki/spaces/KEY/pages/ID` |
 | Figma | `figma.com` | generic | `/(design\|file\|board\|proto)/KEY/…?node-id=…` → `/<kind>/KEY` |
 | Google Docs | `docs.google.com` | generic | `/(document\|spreadsheets\|presentation)/d/ID/…` (with `/edit`, `/view`, `?tab=`, `#gid`) → `/<kind>/d/ID` |
-| Slite | `slite.com`, `*.slite.com` | generic | `/app/docs/ID/slug` → `/app/docs/ID` |
+| Slite | `slite.com`, `*.slite.com` | generic | `/app/docs/ID/slug`, `/app/filters/…/docs/ID` and `?commentId=…` → `/app/docs/ID` |
 
 When developer mode is off, only the generic rules apply. The badge count can therefore change when the setting changes.
 
